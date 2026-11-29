@@ -35,6 +35,69 @@ public class TusKaydedici
         Kayitlar.Clear();
     }
 
+    public int TusBasmaSayisi()
+    {
+        int sayi = 0;
+        foreach (TusKaydi kayit in Kayitlar)
+        {
+            if (kayit.OlayTuru == "KeyDown")
+            {
+                sayi++;
+            }
+        }
+        return sayi;
+    }
+
+    public List<TusSayaci> EnSikKullanilanlar(int kacTane)
+    {
+        List<TusSayaci> sayaclar = new List<TusSayaci>();
+        foreach (TusKaydi kayit in Kayitlar)
+        {
+            if (kayit.OlayTuru != "KeyDown")
+            {
+                continue;
+            }
+
+            int sira = -1;
+            for (int i = 0; i < sayaclar.Count; i++)
+            {
+                if (sayaclar[i].Tus == kayit.Tus)
+                {
+                    sira = i;
+                    break;
+                }
+            }
+
+            if (sira == -1)
+            {
+                sayaclar.Add(new TusSayaci(kayit.Tus));
+            }
+            else
+            {
+                sayaclar[sira].Adet++;
+            }
+        }
+
+        for (int i = 0; i < sayaclar.Count - 1; i++)
+        {
+            for (int j = 0; j < sayaclar.Count - 1 - i; j++)
+            {
+                if (sayaclar[j].Adet < sayaclar[j + 1].Adet)
+                {
+                    TusSayaci gecici = sayaclar[j];
+                    sayaclar[j] = sayaclar[j + 1];
+                    sayaclar[j + 1] = gecici;
+                }
+            }
+        }
+
+        if (sayaclar.Count > kacTane)
+        {
+            sayaclar.RemoveRange(kacTane, sayaclar.Count - kacTane);
+        }
+        return sayaclar;
+    }
+
     public void TxtOlarakKaydet(string yol)
     {
         using (StreamWriter yazici = new StreamWriter(yol))

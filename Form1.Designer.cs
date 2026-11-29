@@ -40,6 +40,9 @@ partial class Form1
         chkKeyPress = new CheckBox();
         lblDeneme = new Label();
         txtDeneme = new TextBox();
+        grpIstatistik = new GroupBox();
+        lblToplamTus = new Label();
+        lblEnSik = new Label();
         lblKayitlar = new Label();
         lstKayitlar = new ListBox();
         statusStrip1 = new StatusStrip();
@@ -47,6 +50,7 @@ partial class Form1
         saveFileDialog1 = new SaveFileDialog();
         pnlGosterge.SuspendLayout();
         grpOlaylar.SuspendLayout();
+        grpIstatistik.SuspendLayout();
         statusStrip1.SuspendLayout();
         SuspendLayout();
         //
@@ -180,8 +184,38 @@ partial class Form1
         txtDeneme.Multiline = true;
         txtDeneme.Name = "txtDeneme";
         txtDeneme.ScrollBars = ScrollBars.Vertical;
-        txtDeneme.Size = new Size(300, 354);
+        txtDeneme.Size = new Size(300, 212);
         txtDeneme.TabIndex = 7;
+        //
+        // grpIstatistik
+        //
+        grpIstatistik.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+        grpIstatistik.Controls.Add(lblToplamTus);
+        grpIstatistik.Controls.Add(lblEnSik);
+        grpIstatistik.Location = new Point(12, 352);
+        grpIstatistik.Name = "grpIstatistik";
+        grpIstatistik.Size = new Size(300, 136);
+        grpIstatistik.TabIndex = 11;
+        grpIstatistik.TabStop = false;
+        grpIstatistik.Text = "İstatistik";
+        //
+        // lblToplamTus
+        //
+        lblToplamTus.AutoSize = true;
+        lblToplamTus.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 162);
+        lblToplamTus.Location = new Point(10, 20);
+        lblToplamTus.Name = "lblToplamTus";
+        lblToplamTus.Size = new Size(178, 15);
+        lblToplamTus.TabIndex = 0;
+        lblToplamTus.Text = "Toplam tuş basma (KeyDown): 0";
+        //
+        // lblEnSik
+        //
+        lblEnSik.Location = new Point(10, 40);
+        lblEnSik.Name = "lblEnSik";
+        lblEnSik.Size = new Size(280, 90);
+        lblEnSik.TabIndex = 1;
+        lblEnSik.Text = "En sık kullanılan tuşlar: -";
         //
         // lblKayitlar
         //
@@ -230,6 +264,7 @@ partial class Form1
         AutoScaleDimensions = new SizeF(7F, 15F);
         AutoScaleMode = AutoScaleMode.Font;
         ClientSize = new Size(860, 520);
+        Controls.Add(grpIstatistik);
         Controls.Add(statusStrip1);
         Controls.Add(lstKayitlar);
         Controls.Add(lblKayitlar);
@@ -254,6 +289,8 @@ partial class Form1
         pnlGosterge.ResumeLayout(false);
         grpOlaylar.ResumeLayout(false);
         grpOlaylar.PerformLayout();
+        grpIstatistik.ResumeLayout(false);
+        grpIstatistik.PerformLayout();
         statusStrip1.ResumeLayout(false);
         statusStrip1.PerformLayout();
         ResumeLayout(false);
@@ -274,6 +311,9 @@ partial class Form1
     private CheckBox chkKeyPress;
     private Label lblDeneme;
     private TextBox txtDeneme;
+    private GroupBox grpIstatistik;
+    private Label lblToplamTus;
+    private Label lblEnSik;
     private Label lblKayitlar;
     private ListBox lstKayitlar;
     private StatusStrip statusStrip1;

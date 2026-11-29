@@ -95,6 +95,24 @@ public partial class Form1 : Form
         lstKayitlar.Items.Add(kayit);
         lstKayitlar.TopIndex = lstKayitlar.Items.Count - 1;
         lblDurum.Text = "Toplam kayıt: " + kaydedici.Kayitlar.Count;
+        IstatistigiGuncelle();
+    }
+
+    void IstatistigiGuncelle()
+    {
+        lblToplamTus.Text = "Toplam tuş basma (KeyDown): " + kaydedici.TusBasmaSayisi();
+
+        List<TusSayaci> enSiklar = kaydedici.EnSikKullanilanlar(5);
+        string yazi = "En sık kullanılan tuşlar:";
+        if (enSiklar.Count == 0)
+        {
+            yazi += " -";
+        }
+        for (int i = 0; i < enSiklar.Count; i++)
+        {
+            yazi += "\n" + (i + 1) + ". " + enSiklar[i].Tus + "  (" + enSiklar[i].Adet + " kez)";
+        }
+        lblEnSik.Text = yazi;
     }
 
     void GostergeyiGuncelle()
@@ -166,6 +184,7 @@ public partial class Form1 : Form
         kaydedici.Temizle();
         lstKayitlar.Items.Clear();
         txtDeneme.Clear();
+        IstatistigiGuncelle();
         lblDurum.Text = "Kayıtlar temizlendi";
     }
 

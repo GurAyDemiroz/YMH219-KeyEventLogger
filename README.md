@@ -43,6 +43,7 @@ Geliştirme devam ediyor. Föydeki asgari gereksinimler:
 Ek olarak:
 
 - Kayıt açıkken başka bir pencereye geçilirse gösterge turuncu olup "pencere aktif değil, tuş yakalanmıyor" yazıyor. Pencereye geri dönünce yine kırmızı oluyor.
+- İstatistik (föydeki isteğe bağlı geliştirme): toplam tuş basma sayısı ve en sık kullanılan 5 tuş. KeyDown kayıtlarından sayılıyor.
 
 ## Nasıl Çalışıyor?
 
@@ -62,6 +63,7 @@ Formun `KeyPreview` özelliği `true` yapıldı. Böylece odak deneme alanında 
 |---|---|
 | `TusKaydi` | Tek bir klavye olayı: `Zaman`, `OlayTuru` (KeyDown / KeyUp / KeyPress), `Tus`, `Ayrinti`. `ToString()` listede görünen satırı verir. |
 | `TusKaydedici` | Kayıtları `List<TusKaydi>` içinde tutar. `Ekle` ile yeni kayıt oluşturur. Kaydın açık olup olmadığını (`KayitAcik`) ve başlama zamanını tutar, `Baslat` / `Durdur` / `Temizle` metotları var. `TxtOlarakKaydet` kayıtları dosyaya yazar. |
+| `TusSayaci` | İstatistik için bir tuş ve kaç kez basıldığı (`Tus`, `Adet`). `TusKaydedici.EnSikKullanilanlar` bunları sayıp büyükten küçüğe sıralıyor. |
 | `Form1` | Arayüz: kayıt göstergesi, Başlat / Durdur / Temizle / TXT Olarak Kaydet butonları, yakalanacak olay seçimi, deneme alanı ve kayıt listesi. |
 
 ## Öğrenci
