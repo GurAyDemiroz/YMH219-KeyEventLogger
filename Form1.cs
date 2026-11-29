@@ -129,4 +129,24 @@ public partial class Form1 : Form
         GostergeyiGuncelle();
         lblDurum.Text = "Kayıt durduruldu. Toplam kayıt: " + kaydedici.Kayitlar.Count;
     }
+
+    private void btnTemizle_Click(object sender, EventArgs e)
+    {
+        if (kaydedici.Kayitlar.Count == 0)
+        {
+            lblDurum.Text = "Temizlenecek kayıt yok";
+            return;
+        }
+
+        DialogResult cevap = MessageBox.Show(kaydedici.Kayitlar.Count + " kayıt silinsin mi?", "Temizle", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+        if (cevap == DialogResult.No)
+        {
+            return;
+        }
+
+        kaydedici.Temizle();
+        lstKayitlar.Items.Clear();
+        txtDeneme.Clear();
+        lblDurum.Text = "Kayıtlar temizlendi";
+    }
 }

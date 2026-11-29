@@ -29,4 +29,9 @@ public class TusKaydedici
         Kayitlar.Add(kayit);
         return kayit;
     }
+
+    public void Temizle()
+    {
+        Kayitlar.Clear();
+    }
 }

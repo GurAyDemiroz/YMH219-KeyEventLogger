@@ -101,6 +101,7 @@ partial class Form1
         btnTemizle.TabIndex = 3;
         btnTemizle.Text = "Temizle";
         btnTemizle.UseVisualStyleBackColor = true;
+        btnTemizle.Click += btnTemizle_Click;
         //
         // btnKaydet
         //
