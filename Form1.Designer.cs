@@ -237,10 +237,14 @@ partial class Form1
         Controls.Add(btnDurdur);
         Controls.Add(btnBaslat);
         Controls.Add(pnlGosterge);
+        KeyPreview = true;
         MinimumSize = new Size(780, 480);
         Name = "Form1";
         StartPosition = FormStartPosition.CenterScreen;
         Text = "Key Event Logger";
+        KeyDown += Form1_KeyDown;
+        KeyPress += Form1_KeyPress;
+        KeyUp += Form1_KeyUp;
         pnlGosterge.ResumeLayout(false);
         grpOlaylar.ResumeLayout(false);
         grpOlaylar.PerformLayout();

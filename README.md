@@ -34,17 +34,30 @@ Bu bir sistem keylogger'ı değil. Föydeki sınıra uydum:
 
 Geliştirme devam ediyor. Föydeki asgari gereksinimler:
 
-- [ ] Pencere aktifken basılan tuşun adı ve zamanı listede gösterilecek
+- [x] Pencere aktifken basılan tuşun adı ve zamanı listede gösteriliyor (KeyDown, KeyUp, KeyPress; hangilerinin yakalanacağı kutucuklarla seçiliyor)
 - [ ] Başlat / Durdur butonları ile kayıt kontrol edilecek
 - [ ] Temizle butonu ile ekrandaki kayıtlar silinecek
 - [ ] Kayıtlar istenirse .txt dosyasına kaydedilecek
 - [ ] Kayıt durumunu gösteren açık bir gösterge olacak
+
+## Nasıl Çalışıyor?
+
+Formun `KeyPreview` özelliği `true` yapıldı. Böylece odak deneme alanında (ya da formdaki başka bir kontrolde) olsa bile tuş olayları önce formun `KeyDown`, `KeyUp` ve `KeyPress` olaylarına geliyor. Bu olaylar sadece form aktif pencereyken tetikleniyor, yani başka bir programda yazılanlar zaten buraya hiç gelmiyor.
+
+Üç olayın farkı:
+
+- `KeyDown`: tuşa basıldığı an. Tuşun kendisini verir (`e.KeyCode`), ör. `A`, `Space`, `ShiftKey`.
+- `KeyPress`: tuş bir karakter ürettiyse o karakteri verir (`e.KeyChar`). Shift, Ctrl, ok tuşları gibi karakter üretmeyen tuşlarda gelmez.
+- `KeyUp`: tuş bırakıldığı an.
+
+Örnek: Türkçe klavyede `ş` tuşuna basınca `KeyDown` olayında tuş `OemSemicolon` olarak geliyor (fiziksel tuş), `KeyPress` olayında ise karakter `ş` olarak geliyor.
 
 ## Sınıflar
 
 | Sınıf | Görevi |
 |---|---|
 | `TusKaydi` | Tek bir klavye olayı: `Zaman`, `OlayTuru` (KeyDown / KeyUp / KeyPress), `Tus`, `Ayrinti`. `ToString()` listede görünen satırı verir. |
+| `TusKaydedici` | Kayıtları `List<TusKaydi>` içinde tutar. `Ekle` ile yeni kayıt oluşturur. |
 | `Form1` | Arayüz: kayıt göstergesi, Başlat / Durdur / Temizle / TXT Olarak Kaydet butonları, yakalanacak olay seçimi, deneme alanı ve kayıt listesi. |
 
 ## Öğrenci
