@@ -149,4 +149,29 @@ public partial class Form1 : Form
         txtDeneme.Clear();
         lblDurum.Text = "Kayıtlar temizlendi";
     }
+
+    private void btnKaydet_Click(object sender, EventArgs e)
+    {
+        if (kaydedici.Kayitlar.Count == 0)
+        {
+            MessageBox.Show("Kaydedilecek kayıt yok.", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            return;
+        }
+
+        saveFileDialog1.FileName = "tus-kayitlari-" + DateTime.Now.ToString("yyyy-MM-dd_HH-mm") + ".txt";
+        if (saveFileDialog1.ShowDialog() != DialogResult.OK)
+        {
+            return;
+        }
+
+        try
+        {
+            kaydedici.TxtOlarakKaydet(saveFileDialog1.FileName);
+            lblDurum.Text = kaydedici.Kayitlar.Count + " kayıt dosyaya yazıldı: " + saveFileDialog1.FileName;
+        }
+        catch (Exception hata)
+        {
+            MessageBox.Show("Dosya yazılamadı:\n" + hata.Message, "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
+    }
 }

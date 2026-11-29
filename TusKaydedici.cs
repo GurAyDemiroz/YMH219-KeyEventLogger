@@ -34,4 +34,22 @@ public class TusKaydedici
     {
         Kayitlar.Clear();
     }
+
+    public void TxtOlarakKaydet(string yol)
+    {
+        using (StreamWriter yazici = new StreamWriter(yol))
+        {
+            yazici.WriteLine("Key Event Logger - Tuş Kayıtları");
+            yazici.WriteLine("Kaydedilme zamanı: " + DateTime.Now.ToString("dd.MM.yyyy HH:mm:ss"));
+            yazici.WriteLine("Toplam kayıt: " + Kayitlar.Count);
+            yazici.WriteLine();
+            yazici.WriteLine("Saat           Olay      Tuş           Ayrıntı");
+            yazici.WriteLine("-------------------------------------------------------------");
+
+            foreach (TusKaydi kayit in Kayitlar)
+            {
+                yazici.WriteLine(kayit.ToString());
+            }
+        }
+    }
 }

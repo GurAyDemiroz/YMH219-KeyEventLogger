@@ -111,6 +111,7 @@ partial class Form1
         btnKaydet.TabIndex = 4;
         btnKaydet.Text = "TXT Olarak Kaydet";
         btnKaydet.UseVisualStyleBackColor = true;
+        btnKaydet.Click += btnKaydet_Click;
         //
         // grpOlaylar
         //
