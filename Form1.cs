@@ -85,9 +85,48 @@ public partial class Form1 : Form
 
     void KayitEkle(string olayTuru, string tus, string ayrinti)
     {
+        if (!kaydedici.KayitAcik)
+        {
+            return;
+        }
+
         TusKaydi kayit = kaydedici.Ekle(olayTuru, tus, ayrinti);
         lstKayitlar.Items.Add(kayit);
         lstKayitlar.TopIndex = lstKayitlar.Items.Count - 1;
         lblDurum.Text = "Toplam kayıt: " + kaydedici.Kayitlar.Count;
+    }
+
+    void GostergeyiGuncelle()
+    {
+        if (kaydedici.KayitAcik)
+        {
+            pnlGosterge.BackColor = Color.Firebrick;
+            lblKayitDurumu.Text = "● KAYIT AÇIK   (başlama: " + kaydedici.BaslamaZamani.ToString("HH:mm:ss") + ")";
+            Text = "Key Event Logger - KAYIT AÇIK";
+        }
+        else
+        {
+            pnlGosterge.BackColor = Color.Gray;
+            lblKayitDurumu.Text = "KAYIT KAPALI";
+            Text = "Key Event Logger";
+        }
+
+        btnBaslat.Enabled = !kaydedici.KayitAcik;
+        btnDurdur.Enabled = kaydedici.KayitAcik;
+    }
+
+    private void btnBaslat_Click(object sender, EventArgs e)
+    {
+        kaydedici.Baslat();
+        GostergeyiGuncelle();
+        txtDeneme.Focus();
+        lblDurum.Text = "Kayıt başlatıldı, deneme alanına yazabilirsiniz";
+    }
+
+    private void btnDurdur_Click(object sender, EventArgs e)
+    {
+        kaydedici.Durdur();
+        GostergeyiGuncelle();
+        lblDurum.Text = "Kayıt durduruldu. Toplam kayıt: " + kaydedici.Kayitlar.Count;
     }
 }

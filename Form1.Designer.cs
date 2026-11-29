@@ -80,6 +80,7 @@ partial class Form1
         btnBaslat.TabIndex = 1;
         btnBaslat.Text = "Başlat";
         btnBaslat.UseVisualStyleBackColor = true;
+        btnBaslat.Click += btnBaslat_Click;
         //
         // btnDurdur
         //
@@ -90,6 +91,7 @@ partial class Form1
         btnDurdur.TabIndex = 2;
         btnDurdur.Text = "Durdur";
         btnDurdur.UseVisualStyleBackColor = true;
+        btnDurdur.Click += btnDurdur_Click;
         //
         // btnTemizle
         //

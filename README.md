@@ -35,10 +35,10 @@ Bu bir sistem keylogger'ı değil. Föydeki sınıra uydum:
 Geliştirme devam ediyor. Föydeki asgari gereksinimler:
 
 - [x] Pencere aktifken basılan tuşun adı ve zamanı listede gösteriliyor (KeyDown, KeyUp, KeyPress; hangilerinin yakalanacağı kutucuklarla seçiliyor)
-- [ ] Başlat / Durdur butonları ile kayıt kontrol edilecek
+- [x] Başlat / Durdur butonları ile kayıt kontrol ediliyor. Kayıt kapalıyken basılan tuşlar listeye eklenmiyor.
 - [ ] Temizle butonu ile ekrandaki kayıtlar silinecek
 - [ ] Kayıtlar istenirse .txt dosyasına kaydedilecek
-- [ ] Kayıt durumunu gösteren açık bir gösterge olacak
+- [x] Kayıt durumu göstergesi: kayıt açıkken üstteki şerit kırmızı olup "● KAYIT AÇIK" ve başlama saatini gösteriyor, pencere başlığına da "KAYIT AÇIK" ekleniyor. Kapalıyken gri "KAYIT KAPALI".
 
 ## Nasıl Çalışıyor?
 
@@ -57,7 +57,7 @@ Formun `KeyPreview` özelliği `true` yapıldı. Böylece odak deneme alanında 
 | Sınıf | Görevi |
 |---|---|
 | `TusKaydi` | Tek bir klavye olayı: `Zaman`, `OlayTuru` (KeyDown / KeyUp / KeyPress), `Tus`, `Ayrinti`. `ToString()` listede görünen satırı verir. |
-| `TusKaydedici` | Kayıtları `List<TusKaydi>` içinde tutar. `Ekle` ile yeni kayıt oluşturur. |
+| `TusKaydedici` | Kayıtları `List<TusKaydi>` içinde tutar. `Ekle` ile yeni kayıt oluşturur. Kaydın açık olup olmadığını (`KayitAcik`) ve başlama zamanını tutar, `Baslat` / `Durdur` metotları var. |
 | `Form1` | Arayüz: kayıt göstergesi, Başlat / Durdur / Temizle / TXT Olarak Kaydet butonları, yakalanacak olay seçimi, deneme alanı ve kayıt listesi. |
 
 ## Öğrenci
