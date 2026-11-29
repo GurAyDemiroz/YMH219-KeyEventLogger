@@ -40,6 +40,10 @@ Geliştirme devam ediyor. Föydeki asgari gereksinimler:
 - [x] TXT Olarak Kaydet: kayıtlar SaveFileDialog ile seçilen .txt dosyasına `StreamWriter` ile yazılıyor (başlık, kaydedilme zamanı, toplam kayıt ve her olay bir satır). Dosya yazılamazsa hata mesajı çıkıyor, uygulama kapanmıyor.
 - [x] Kayıt durumu göstergesi: kayıt açıkken üstteki şerit kırmızı olup "● KAYIT AÇIK" ve başlama saatini gösteriyor, pencere başlığına da "KAYIT AÇIK" ekleniyor. Kapalıyken gri "KAYIT KAPALI".
 
+Ek olarak:
+
+- Kayıt açıkken başka bir pencereye geçilirse gösterge turuncu olup "pencere aktif değil, tuş yakalanmıyor" yazıyor. Pencereye geri dönünce yine kırmızı oluyor.
+
 ## Nasıl Çalışıyor?
 
 Formun `KeyPreview` özelliği `true` yapıldı. Böylece odak deneme alanında (ya da formdaki başka bir kontrolde) olsa bile tuş olayları önce formun `KeyDown`, `KeyUp` ve `KeyPress` olaylarına geliyor. Bu olaylar sadece form aktif pencereyken tetikleniyor, yani başka bir programda yazılanlar zaten buraya hiç gelmiyor.

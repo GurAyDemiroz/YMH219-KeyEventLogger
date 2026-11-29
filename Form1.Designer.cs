@@ -246,6 +246,8 @@ partial class Form1
         Name = "Form1";
         StartPosition = FormStartPosition.CenterScreen;
         Text = "Key Event Logger";
+        Activated += Form1_Activated;
+        Deactivate += Form1_Deactivate;
         KeyDown += Form1_KeyDown;
         KeyPress += Form1_KeyPress;
         KeyUp += Form1_KeyUp;

@@ -3,6 +3,7 @@ namespace YMH219_KeyEventLogger;
 public partial class Form1 : Form
 {
     TusKaydedici kaydedici = new TusKaydedici();
+    bool pencereAktif = true;
 
     public Form1()
     {
@@ -98,11 +99,17 @@ public partial class Form1 : Form
 
     void GostergeyiGuncelle()
     {
-        if (kaydedici.KayitAcik)
+        if (kaydedici.KayitAcik && pencereAktif)
         {
             pnlGosterge.BackColor = Color.Firebrick;
             lblKayitDurumu.Text = "● KAYIT AÇIK   (başlama: " + kaydedici.BaslamaZamani.ToString("HH:mm:ss") + ")";
             Text = "Key Event Logger - KAYIT AÇIK";
+        }
+        else if (kaydedici.KayitAcik)
+        {
+            pnlGosterge.BackColor = Color.DarkOrange;
+            lblKayitDurumu.Text = "KAYIT AÇIK - pencere aktif değil, tuş yakalanmıyor";
+            Text = "Key Event Logger - KAYIT AÇIK (pencere aktif değil)";
         }
         else
         {
@@ -113,6 +120,18 @@ public partial class Form1 : Form
 
         btnBaslat.Enabled = !kaydedici.KayitAcik;
         btnDurdur.Enabled = kaydedici.KayitAcik;
+    }
+
+    private void Form1_Activated(object sender, EventArgs e)
+    {
+        pencereAktif = true;
+        GostergeyiGuncelle();
+    }
+
+    private void Form1_Deactivate(object sender, EventArgs e)
+    {
+        pencereAktif = false;
+        GostergeyiGuncelle();
     }
 
     private void btnBaslat_Click(object sender, EventArgs e)
