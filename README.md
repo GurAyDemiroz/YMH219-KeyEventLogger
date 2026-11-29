@@ -40,6 +40,13 @@ Geliştirme devam ediyor. Föydeki asgari gereksinimler:
 - [ ] Kayıtlar istenirse .txt dosyasına kaydedilecek
 - [ ] Kayıt durumunu gösteren açık bir gösterge olacak
 
+## Sınıflar
+
+| Sınıf | Görevi |
+|---|---|
+| `TusKaydi` | Tek bir klavye olayı: `Zaman`, `OlayTuru` (KeyDown / KeyUp / KeyPress), `Tus`, `Ayrinti`. `ToString()` listede görünen satırı verir. |
+| `Form1` | Arayüz: kayıt göstergesi, Başlat / Durdur / Temizle / TXT Olarak Kaydet butonları, yakalanacak olay seçimi, deneme alanı ve kayıt listesi. |
+
 ## Öğrenci
 
 - Ad Soyad: Güray Demiröz
